@@ -166,5 +166,18 @@ public class BlogControllerIntegrationTest {
         return objectMapper.readTree(response).get("id").asLong();
     }
 
+    @Test
+    void testGetPost_ShouldReturnPost() throws Exception {
+        Long postId = createPostViaApi("Single Post", "Full text");
 
+        mockMvc.perform(get("/api/posts/{id}", postId))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(postId))
+                .andExpect(jsonPath("$.title").value("Single Post"))
+                .andExpect(jsonPath("$.text").value("Full text"))
+                .andExpect(jsonPath("$.tags", hasSize(1)))
+                .andExpect(jsonPath("$.tags[0]").value("test"))
+                .andExpect(jsonPath("$.likesCount").value(0))
+                .andExpect(jsonPath("$.commentsCount").value(0));
+    }
 }

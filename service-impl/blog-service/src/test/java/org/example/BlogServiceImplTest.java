@@ -7,6 +7,8 @@ import org.example.api.dto.PostCreateUpdateDto;
 import org.example.api.dto.PostDto;
 import org.example.config.TestDatabaseConfig;
 import org.example.impl.BlogServiceImpl;
+import org.example.impl.dao.JdbcCommentDao;
+import org.example.impl.dao.JdbcPostDao;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -20,7 +22,7 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 @ExtendWith(SpringExtension.class)
-@ContextConfiguration(classes = {TestDatabaseConfig.class, BlogServiceImpl.class})
+@ContextConfiguration(classes = {TestDatabaseConfig.class, BlogServiceImpl.class, JdbcPostDao.class, JdbcCommentDao.class})
 public class BlogServiceImplTest {
 
     @Autowired

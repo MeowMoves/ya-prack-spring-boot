@@ -44,7 +44,7 @@ public class BlogController {
      *
      * @param id - айди поста
      */
-    @PostMapping("/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<PostFullRequest> getPost(
             @PathVariable("id") Long id) {
         return ResponseEntity.ok(blogFacade.getPost(id));
