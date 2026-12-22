@@ -1,0 +1,8 @@
+dependencies {
+    implementation project(':service-api:int-bus-blog-service-api')
+    implementation project(':service-api:blog-service-api')
+
+    implementation "org.mapstruct:mapstruct:${mapstructVersion}"
+    annotationProcessor "org.mapstruct:mapstruct-processor:${mapstructVersion}"
+    annotationProcessor "org.projectlombok:lombok-mapstruct-binding:${lombokMapstructBindingVersion}"
+}

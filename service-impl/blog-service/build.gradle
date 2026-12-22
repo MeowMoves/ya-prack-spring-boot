@@ -1,0 +1,9 @@
+dependencies {
+    implementation project(':service-api:blog-service-api')
+    implementation "org.springframework:spring-jdbc:${springVersion}"
+    runtimeOnly "com.h2database:h2:${h2Version}"
+
+    testImplementation "org.springframework:spring-test:${springVersion}"
+    testImplementation "org.junit.jupiter:junit-jupiter:${junitVersion}"
+    testImplementation "org.mockito:mockito-core:${mockitoVersion}"
+}

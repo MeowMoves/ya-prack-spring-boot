@@ -1,0 +1,28 @@
+plugins {
+    id 'java'
+    id 'war'
+}
+
+dependencies {
+    // Апи фасада
+    implementation project(':service-api:int-bus-blog-service-api')
+    // Реализация фасада
+    implementation project(':service-impl:int-bus-blog-service')
+    // Апи сервиса
+    implementation project(':service-api:blog-service-api')
+    // Реализация сервиса
+    implementation project(':service-impl:blog-service')
+
+    implementation "org.springframework:spring-webmvc:${springVersion}"
+    implementation "com.fasterxml.jackson.core:jackson-databind:${jacksonVersion}"
+    implementation "org.springframework:spring-jdbc:${springVersion}"
+    compileOnly "jakarta.servlet:jakarta.servlet-api:${jakartaVersion}"
+
+    testImplementation "org.springframework:spring-test:${springVersion}"
+    testImplementation "org.junit.jupiter:junit-jupiter:${junitVersion}"
+    testImplementation "org.mockito:mockito-core:${mockitoVersion}"
+    testImplementation "org.hamcrest:hamcrest:${hamcrestVersion}"
+    testImplementation "jakarta.servlet:jakarta.servlet-api:${jakartaVersion}"
+    testImplementation "com.jayway.jsonpath:json-path:${jsonpathVersion}"
+    testRuntimeOnly "com.h2database:h2:${h2Version}"
+}
