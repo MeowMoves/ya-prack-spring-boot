@@ -5,15 +5,61 @@ plugins {
 group = 'org.example'
 version = '1.0-SNAPSHOT'
 
-repositories {
-    mavenCentral()
+// Версии модулей
+ext {
+    springVersion = '6.1.14'
+    junitVersion = '5.10.2'
+    mockitoVersion = '5.12.0'
+    lombokVersion = '1.18.32'
+    h2Version = '2.2.224'
+    jacksonVersion = '2.17.0'
+    jakartaVersion = '6.0.0'
+    mapstructVersion = '1.6.3'
+    lombokMapstructBindingVersion = '0.2.0'
+    hamcrestVersion = '2.2'
+    jsonpathVersion = '2.9.0'
 }
 
-dependencies {
-    testImplementation platform('org.junit:junit-bom:5.10.0')
-    testImplementation 'org.junit.jupiter:junit-jupiter'
+allprojects {
+    repositories {
+        mavenCentral()
+    }
 }
 
-test {
-    useJUnitPlatform()
+subprojects {
+    apply plugin: 'java'
+
+    java {
+        toolchain {
+            languageVersion = JavaLanguageVersion.of(21)
+        }
+    }
+
+    dependencies {
+        // Spring Framework
+        implementation "org.springframework:spring-context:${springVersion}"
+        testImplementation "org.springframework:spring-test:${springVersion}"
+
+        // JUnit 5
+        testImplementation platform("org.junit:junit-bom:${junitVersion}")
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+        // Mockito
+        testImplementation "org.mockito:mockito-core:${mockitoVersion}"
+
+        // Lombok
+        compileOnly "org.projectlombok:lombok:${lombokVersion}"
+        annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+        testCompileOnly "org.projectlombok:lombok:${lombokVersion}"
+        testAnnotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+        // H2 Database
+        runtimeOnly "com.h2database:h2:${h2Version}"
+    }
+
+    // Настройка тестов для всех модулей
+    test {
+        useJUnitPlatform()
+    }
 }

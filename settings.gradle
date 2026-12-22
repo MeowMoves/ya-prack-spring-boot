@@ -1,2 +1,16 @@
 rootProject.name = 'yaprac-web-app'
 
+// Ресты
+include 'web:blog-rest'
+
+// Фасад
+include 'service-api:int-bus-blog-service-api'
+
+// Имплементации фасада
+include 'service-api:blog-service-api'
+
+// Сервис
+include 'service-impl:int-bus-blog-service'
+
+// Имплементации сервиса
+include 'service-impl:blog-service'
